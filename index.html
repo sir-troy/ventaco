@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VentaCo POS · Offline point of sale for small businesses</title>
+<meta name="description" content="VentaCo turns your computer into a complete point of sale: barcode scanning, inventory, staff PINs, sales dashboard and automatic backups. Works offline. ₱499 one-time, no monthly fees.">
+<link rel="canonical" href="https://ventaco.useful-indeed.com/">
+<meta property="og:site_name" content="useful-indeed">
+<meta property="og:title" content="VentaCo POS · Offline point of sale for small businesses">
+<meta property="og:description" content="VentaCo turns your computer into a complete point of sale: barcode scanning, inventory, staff PINs, sales dashboard and automatic backups. Works offline. ₱499 one-time, no monthly fees.">
+<meta property="og:url" content="https://ventaco.useful-indeed.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ventaco.useful-indeed.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=block">
+<link rel="stylesheet" href="useful-indeed/footer.css">
+<script src="version-log.js"></script>
+<meta name="theme-color" content="#16132e">
+<link rel="artifact-thumbnail" href="assets/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+/* VOICE  confident, warm, retail-floor practical
+   IDEA   the page behaves like the till itself: things get scanned, rung up and printed
+   PICTURE a lit-up VentaCo terminal floating in the night, with a receipt printing beside it
+   COLOUR night #16132e, VentaCo violet #5b4cf0, till-teal #12b5a6, coin gold #ffc94d
+   TYPE   Plus Jakarta Sans for display, Inter for reading
+   LAYOUT dark hero band, light working sections, dark demo band, pricing card, quiet footer */
+:root{color-scheme:light dark;
+  --night:#100d24;--night2:#16132e;--violet:#5b4cf0;--violet2:#7b5cff;--teal:#12b5a6;--gold:#ffc94d;--coral:#ff7a6b;
+  --bg:light-dark(#f7f6fd,#0d0b1d);--bg2:light-dark(#ffffff,#15122b);--ink:light-dark(#17142c,#ecebfa);--muted:light-dark(#5f5b78,#a7a3c6);
+  --line:light-dark(#e6e3f5,#2a2645);--card:light-dark(#ffffff,#18152f);--soft:light-dark(#efedfc,#1e1a3a);
+  --r:22px;--ease:cubic-bezier(.2,.8,.2,1);--display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:620px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;font-weight:600;font-size:14px;background:var(--soft);color:var(--violet)}
+.pill i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--violet);color:#fff;font-style:normal;font-size:12px}
+.sh{max-width:760px;margin:0 auto 52px;text-align:center}
+.sh h2{margin:14px 0 14px}
+.sh .lead{margin:0 auto}
+.btn{--b:var(--violet);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;font:700 16px var(--display);text-decoration:none;cursor:pointer;border:0;position:relative;overflow:hidden;transition:transform .2s var(--ease),box-shadow .25s,background .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.pri{background:linear-gradient(135deg,var(--violet2),var(--violet) 55%,#4a3bd8);color:#fff;box-shadow:0 10px 30px rgba(91,76,240,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn.pri:hover::after{transform:translateX(120%)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.line{background:var(--bg2);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(16,13,36,.82);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:800 23px var(--display);letter-spacing:-.03em}
+.brand img{width:36px;height:36px}
+.wm b{background:linear-gradient(120deg,#a08bff,#2fe0cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav .links{display:flex;gap:24px;margin-left:auto;font-weight:500;font-size:15px}
+.nav .links a{color:rgba(255,255,255,.78);text-decoration:none;transition:color .2s}
+.nav .links a:hover{color:#fff}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14.5px}
+
+/* hero */
+.hero{position:relative;background:var(--night);color:#fff;padding:150px 0 110px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(50% 60% at 18% 20%,#2c2478,transparent 70%),radial-gradient(45% 55% at 85% 75%,#0c5450,transparent 70%),radial-gradient(30% 35% at 70% 10%,#3b1f6b,transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;animation:orb 18s ease-in-out infinite alternate}
+@keyframes orb{to{transform:translate(70px,-40px) scale(1.15)}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.hero .pill{background:rgba(255,255,255,.08);color:#d9d4ff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.hero h1{font-size:clamp(46px,6.4vw,84px);margin:22px 0 22px;line-height:.98}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u::after{content:"";position:absolute;left:2%;right:2%;bottom:.04em;height:.12em;border-radius:99px;background:linear-gradient(90deg,var(--violet2),var(--teal));transform-origin:left;animation:ul 1.1s .6s var(--ease) both}
+@keyframes ul{from{transform:scaleX(0)}}
+.hero .lead{color:#c3bfe2}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 26px}
+.price-chip{display:inline-flex;align-items:center;gap:12px;padding:10px 16px;border-radius:16px;background:rgba(255,201,77,.1);box-shadow:inset 0 0 0 1px rgba(255,201,77,.3);color:#ffe7a8;font-weight:600}
+.price-chip s{color:#9b96c2;font-weight:500}
+.price-chip b{color:var(--gold);font:800 22px var(--display)}
+.ticks{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:#aaa5d3;font-size:14.5px}
+.ticks span{display:flex;align-items:center;gap:7px}
+.ticks svg{width:17px;height:17px;color:var(--teal)}
+/* hero scene */
+.scene{position:relative;perspective:1600px;height:clamp(380px,44vw,560px)}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(7deg);transition:transform .25s ease-out}
+.device{position:absolute;left:4%;right:0;top:6%;border-radius:20px;padding:12px;background:linear-gradient(160deg,#2c2850,#141128);box-shadow:0 50px 100px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.18)}
+.device img{border-radius:10px;width:100%}
+.device::after{content:"";position:absolute;left:30%;right:30%;bottom:-30px;height:30px;background:linear-gradient(#24203f,#121025);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-radius:0 0 8px 8px}
+.float{position:absolute;transform:translateZ(80px);border-radius:18px;background:rgba(255,255,255,.96);color:#17142c;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.f-sale{left:-6%;bottom:6%;padding:16px 20px 16px 16px;display:flex;align-items:center;gap:14px;animation:bob 6s ease-in-out infinite}
+.f-sale .ck{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#1fbf8f,#12b5a6);display:grid;place-items:center;color:#fff}
+.f-sale .ck svg{width:24px;height:24px;stroke-dasharray:30;stroke-dashoffset:30;animation:draw 1s 1.2s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.f-sale small{display:block;color:#6a6688;font-size:12.5px;font-weight:600}
+.f-sale b{font:800 22px var(--display)}
+.f-scan{right:-3%;top:0;width:190px;padding:14px;animation:bob 7s ease-in-out 1s infinite}
+.f-scan .bars{height:62px;border-radius:8px;background:repeating-linear-gradient(90deg,#17142c 0 3px,transparent 3px 5px,#17142c 5px 6px,transparent 6px 9px,#17142c 9px 13px,transparent 13px 15px);position:relative;overflow:hidden}
+.f-scan .bars::after{content:"";position:absolute;left:-10%;right:-10%;height:3px;top:50%;background:#ff3b5c;box-shadow:0 0 14px 3px rgba(255,59,92,.8);animation:beam 2.2s ease-in-out infinite}
+@keyframes beam{0%,100%{transform:translateY(-26px)}50%{transform:translateY(26px)}}
+.f-scan small{display:flex;justify-content:space-between;margin-top:8px;font:600 12px ui-monospace,Consolas,monospace;color:#5f5b78}
+.f-receipt{right:-4%;bottom:-10%;width:170px;transform:translateZ(120px);background:#fff;border-radius:6px 6px 0 0;padding:14px 14px 22px;font:11.5px/1.5 ui-monospace,Consolas,monospace;color:#222;animation:print 7s var(--ease) infinite;transform-origin:top}
+.f-receipt::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:radial-gradient(circle at 6px 0,transparent 6px,#fff 6.5px) 0 0/12px 8px repeat-x}
+.f-receipt .r{display:flex;justify-content:space-between}
+.f-receipt hr{border:0;border-top:1px dashed #aaa;margin:6px 0}
+@keyframes print{0%,6%{clip-path:inset(0 0 100% 0)}38%,92%{clip-path:inset(0 0 -20px 0)}100%{clip-path:inset(0 0 100% 0)}}
+@keyframes bob{50%{translate:0 -12px}}
+
+/* strip */
+.strip{background:var(--night2);color:#fff;padding:26px 0;border-top:1px solid rgba(255,255,255,.06);overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.fact{text-align:center}
+.fact b{display:block;font:800 clamp(28px,3.4vw,40px)/1 var(--display);letter-spacing:-.03em;background:linear-gradient(120deg,#fff,#c7bfff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fact span{color:#a49fcc;font-size:14px;font-weight:500}
+.marq{display:flex;gap:12px;width:max-content;animation:marq 55s linear infinite}
+.strip:hover .marq{animation-play-state:paused}
+.marq span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.06);color:#d6d2f3;font-weight:500;font-size:14.5px;white-space:nowrap}
+.marq svg{width:17px;height:17px;color:#a08bff}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* video */
+.video-wrap{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px;align-items:start}
+.player{position:relative;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 40px 80px rgba(23,20,44,.25),0 0 0 1px var(--line);aspect-ratio:16/9}
+.player video{width:100%;height:100%;display:block;object-fit:cover}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(16,13,36,.15),rgba(16,13,36,.55));border:0;cursor:pointer;color:#fff;transition:opacity .3s}
+.play.hide{opacity:0;pointer-events:none}
+.play .disc{width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 20px 50px rgba(0,0,0,.4);position:relative;transition:transform .25s var(--ease)}
+.play .disc::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:ring 2s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.play:hover .disc{transform:scale(1.07)}
+.play svg{width:34px;height:34px;color:var(--violet);margin-left:5px}
+.play span{position:absolute;bottom:22px;left:24px;font:700 18px var(--display);text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.chapters{list-style:none;margin:0;padding:8px;border-radius:var(--r);background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.chapters button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;font-weight:600;transition:background .2s,color .2s}
+.chapters button:hover{background:var(--soft)}
+.chapters button.on{background:var(--violet);color:#fff}
+.chapters time{font:600 13px ui-monospace,Consolas,monospace;color:var(--muted);min-width:38px}
+.chapters button.on time{color:#d9d4ff}
+.chapters li+li{margin-top:2px}
+
+/* story (sticky features) */
+.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px}
+.steps .step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:20px 0;opacity:.35;transition:opacity .5s}
+.steps .step.on{opacity:1}
+.step .num{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--violet);margin-bottom:18px}
+.step .num svg{width:22px;height:22px}
+.step h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:12px}
+.step p{color:var(--muted);font-size:17px;max-width:460px}
+.step ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--ink);font-weight:500}
+.step li{display:flex;gap:10px;align-items:flex-start}
+.step li svg{width:20px;height:20px;color:var(--teal);flex:none;margin-top:2px}
+.step .shot-m{display:none}
+.stage{position:sticky;top:110px;height:min(72vh,620px);display:flex;align-items:center}
+.frame{position:relative;width:100%;border-radius:20px;padding:10px;background:linear-gradient(160deg,#2c2850,#141128);box-shadow:0 40px 90px rgba(23,20,44,.35)}
+.frame .scr{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1600/1000;background:#ddd}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.03);transition:opacity .6s var(--ease),transform .9s var(--ease)}
+.frame img.on{opacity:1;transform:none}
+.frame .dots{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);display:flex;gap:8px}
+.frame .dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}
+.frame .dots i.on{width:26px;background:var(--violet)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.tile{position:relative;grid-column:span 2;padding:26px;border-radius:var(--r);background:var(--card);box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(91,76,240,.12),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tile:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 24px 50px rgba(23,20,44,.12)}
+.tile:hover::before{opacity:1}
+.tile.w3{grid-column:span 3}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;color:#fff}
+.tile .ic svg{width:24px;height:24px}
+.tile h3{margin-bottom:8px}
+.tile p{color:var(--muted);font-size:15px}
+.tile .art{margin:18px -6px -8px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.lbls{display:flex;gap:10px;margin-top:18px}
+.lbl{flex:1;background:#fff;color:#111;border-radius:10px;padding:10px;text-align:center;box-shadow:0 0 0 1px var(--line);font:600 11px Inter}
+.lbl .bc{height:30px;margin:6px 0;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 12px)}
+.lbl b{font:800 14px var(--display)}
+.bk{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.bk div{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--soft);font:600 13px ui-monospace,Consolas,monospace;animation:bkin .6s var(--ease) both}
+.bk div i{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.bk div:nth-child(2){animation-delay:.15s}.bk div:nth-child(3){animation-delay:.3s}
+@keyframes bkin{from{opacity:0;transform:translateX(-14px)}}
+
+/* live demo */
+.demo{background:var(--night);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.demo::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 50% at 10% 10%,#2a2470,transparent 70%),radial-gradient(40% 50% at 95% 90%,#0e4f4c,transparent 70%)}
+.demo .sh .lead{color:#c3bfe2}
+.demo .pill{background:rgba(255,255,255,.08);color:#d9d4ff}
+.dbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.tchips{display:flex;gap:8px;flex-wrap:wrap}
+.tchip{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(255,255,255,.07);font-weight:600;font-size:14px;min-height:28px;transition:background .2s}
+.tchip:hover{background:rgba(255,255,255,.13)}
+.tchip.on{background:#fff;color:#17142c}
+.tchip i{display:flex;width:26px;height:26px;border-radius:50%;overflow:hidden}
+.tchip i b{flex:1}
+.sound{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#c3bfe2;font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px;min-height:28px}
+.sound:hover{color:#fff;background:rgba(255,255,255,.07)}
+.sound svg{width:18px;height:18px}
+.pos{--d-bg:#eceafe;--d-surface:#fff;--d-side:#16132e;--d-accent:#5b4cf0;--d-accent-ink:#fff;--d-a2:#12b5a6;--d-a3:#ffc94d;--d-ink:#17191b;--d-muted:#6c6a7c;--d-line:#e7e5ef;
+  position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,330px);gap:14px;padding:14px;border-radius:26px;background:var(--d-bg);color:var(--d-ink);
+  box-shadow:0 50px 100px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1);min-height:600px;transition:background .5s;font-size:14px}
+.p-side{background:var(--d-side);border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0;transition:background .5s}
+.p-side img{width:38px;height:38px;margin-bottom:10px}
+.p-side span{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:rgba(255,255,255,.55)}
+.p-side span.on{background:var(--d-accent);color:var(--d-accent-ink);transition:background .5s}
+.p-side svg{width:20px;height:20px}
+.p-main{display:flex;flex-direction:column;gap:12px;min-height:0}
+.scanrow{display:flex;gap:8px}
+.scanrow label{flex:1;position:relative}
+.scanrow label svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--d-muted)}
+.scanrow input{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--d-line);background:var(--d-surface);color:var(--d-ink);padding:0 14px 0 44px;font:16px Inter;outline:none;transition:border-color .2s,box-shadow .2s}
+.scanrow input:focus{border-color:var(--d-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--d-accent) 18%,transparent)}
+.codes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.codes::-webkit-scrollbar{display:none}
+.code{all:unset;cursor:pointer;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 10px;border-radius:10px;background:var(--d-surface);box-shadow:0 0 0 1px var(--d-line);position:relative;overflow:hidden;transition:transform .2s}
+.code:hover{transform:translateY(-2px)}
+.code .bc{width:84px;height:24px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 3px,#111 3px 4px,transparent 4px 7px,#111 7px 9px,transparent 9px 10px)}
+.code small{font:600 10px ui-monospace,Consolas,monospace;color:var(--d-muted)}
+.code.zap::after{content:"";position:absolute;left:0;right:0;height:2px;background:#ff3b5c;box-shadow:0 0 10px 2px rgba(255,59,92,.8);animation:zap .45s linear}
+@keyframes zap{from{top:0}to{top:100%}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;align-content:start}
+.prod{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:7px;padding:7px;border-radius:16px;background:var(--d-surface);box-shadow:0 0 0 1px var(--d-line);position:relative;transition:transform .15s var(--ease),box-shadow .2s;box-sizing:border-box}
+.prod:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--d-line),0 14px 30px rgba(0,0,0,.08)}
+.prod:active{transform:scale(.95)}
+.prod .m{aspect-ratio:16/10;border-radius:11px;display:grid;place-items:center}
+.prod .m svg{width:42%;height:42%;stroke-width:1.7}
+.prod b{font-weight:600;font-size:13px;line-height:1.25;padding:0 4px;min-height:2.5em}
+.prod em{font:800 15px var(--display);font-style:normal;padding:0 4px 4px}
+.prod .q{position:absolute;top:10px;right:10px;min-width:24px;height:24px;border-radius:99px;background:var(--d-accent);color:var(--d-accent-ink);font:800 12px Inter;display:grid;place-items:center;padding:0 6px;animation:popq .3s var(--ease)}
+@keyframes popq{from{transform:scale(.4)}}
+.ticket{background:var(--d-surface);border-radius:20px;box-shadow:0 0 0 1px var(--d-line),0 20px 40px rgba(0,0,0,.08);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.t-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px}
+.t-head b{font:700 16px var(--display)}
+.t-head .n{font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;background:color-mix(in srgb,var(--d-accent) 14%,transparent);color:var(--d-accent);margin-left:6px}
+.t-head button{all:unset;cursor:pointer;color:var(--d-muted);font-size:13px;font-weight:600;padding:6px 8px;border-radius:8px}
+.t-head button:hover{background:var(--d-bg)}
+.lines{flex:1;overflow:auto;padding:0 18px;border-top:1px solid var(--d-line);min-height:220px;max-height:330px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:11px 0;border-bottom:1px dashed var(--d-line);animation:lin .3s var(--ease)}
+@keyframes lin{from{opacity:0;transform:translateX(20px)}}
+.ln b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln small{color:var(--d-muted);font-size:12px;display:block}
+.ln .lt{font-weight:700;align-self:center;font-variant-numeric:tabular-nums}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--d-line);border-radius:9px;overflow:hidden}
+.qty button{all:unset;cursor:pointer;width:30px;height:28px;display:grid;place-items:center;color:var(--d-muted)}
+.qty button:hover{background:var(--d-bg)}
+.qty span{min-width:30px;text-align:center;font-weight:700}
+.empty{height:100%;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--d-muted);text-align:center;padding:20px}
+.empty i{width:70px;height:70px;border-radius:22px;display:grid;place-items:center;background:color-mix(in srgb,var(--d-accent) 12%,transparent);color:var(--d-accent);animation:bob 5s ease-in-out infinite}
+.empty svg{width:32px;height:32px}
+.t-foot{padding:14px 18px 18px;border-top:1px solid var(--d-line)}
+.tr{display:flex;justify-content:space-between;color:var(--d-muted);padding:2px 0;font-variant-numeric:tabular-nums}
+.tr.g{color:var(--d-ink);font-weight:600;padding:8px 0 12px;align-items:center}
+.tr.g b{font:800 30px var(--display);letter-spacing:-.02em}
+.charge{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:56px;border-radius:16px;background:var(--d-accent);color:var(--d-accent-ink);font:700 17px var(--display);display:flex;align-items:center;justify-content:center;gap:10px;transition:filter .2s,transform .15s;box-shadow:0 10px 24px color-mix(in srgb,var(--d-accent) 40%,transparent)}
+.charge:hover{filter:brightness(1.08)}
+.charge:active{transform:scale(.98)}
+.charge[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.overlay{position:absolute;inset:0;border-radius:26px;background:rgba(16,13,36,.5);backdrop-filter:blur(5px);display:grid;place-items:center;padding:16px;animation:fin .25s both;z-index:5}
+@keyframes fin{from{opacity:0}}
+.sheet{width:min(430px,100%);background:#fff;color:#17142c;border-radius:22px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:pop .35s var(--ease)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.sheet h4{margin:0 0 14px;font:700 19px var(--display)}
+.due{text-align:center;padding:14px;border-radius:16px;background:color-mix(in srgb,var(--d-accent) 12%,#fff);margin-bottom:14px}
+.due small{color:var(--d-accent);font-weight:700;font-size:12px;letter-spacing:.06em}
+.due b{display:block;font:800 38px var(--display);letter-spacing:-.03em}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.quick button{all:unset;cursor:pointer;text-align:center;padding:12px 4px;border-radius:12px;box-shadow:inset 0 0 0 1.5px #e3e1ee;font-weight:700;font-size:14px;transition:background .15s}
+.quick button:hover{background:#f3f2fa}
+.quick button.on{box-shadow:inset 0 0 0 2px var(--d-accent);background:color-mix(in srgb,var(--d-accent) 10%,#fff)}
+.chg{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-radius:14px;background:#e6f6ee;color:#13764a;font-weight:700;margin-bottom:14px;min-height:56px}
+.chg b{font:800 24px var(--display)}
+.chg.idle{background:#f3f2fa;color:#7a7794}
+.srow{display:flex;gap:10px;justify-content:flex-end}
+.srow button{all:unset;cursor:pointer;padding:12px 18px;border-radius:12px;font-weight:700;min-height:22px}
+.srow .no{box-shadow:inset 0 0 0 1.5px #e3e1ee}
+.srow .yes{background:var(--d-accent);color:var(--d-accent-ink)}
+.srow .yes[disabled]{opacity:.4;cursor:not-allowed}
+.done{text-align:center}
+.done svg.ok{width:80px;height:80px;margin:0 auto 6px}
+.done svg.ok circle{fill:none;stroke:var(--d-accent);stroke-width:4;stroke-dasharray:290;stroke-dashoffset:290;animation:draw .7s var(--ease) forwards}
+.done svg.ok path{fill:none;stroke:var(--d-accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .4s .5s var(--ease) forwards}
+.done .give{margin:14px auto;padding:14px;border-radius:16px;background:#e6f6ee;color:#13764a}
+.done .give small{font-weight:700;font-size:12px;letter-spacing:.06em}
+.done .give b{display:block;font:800 38px var(--display)}
+.rcpt{margin:0 auto 14px;max-width:250px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.1);border-radius:6px;padding:12px;font:11.5px/1.5 ui-monospace,Consolas,monospace;text-align:left;animation:prt .9s var(--ease) both;transform-origin:top}
+@keyframes prt{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.rcpt .r{display:flex;justify-content:space-between;gap:8px}
+.rcpt hr{border:0;border-top:1px dashed #aaa;margin:6px 0}
+.note{margin-top:14px;color:#9a95c4;font-size:13.5px;text-align:center}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+
+/* themes */
+.tscroll{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(5vw,18px) 18px;scrollbar-width:none}
+.tscroll::-webkit-scrollbar{display:none}
+.tcard{flex:0 0 min(560px,82vw);scroll-snap-align:center;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:transform .3s var(--ease)}
+.tcard:hover{transform:translateY(-4px)}
+.tcard img{aspect-ratio:1200/750;object-fit:cover;object-position:top}
+.tcard div{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-family:var(--display)}
+.tcard .sw{display:flex}
+.tcard .sw i{width:18px;height:18px;border-radius:50%;margin-left:-5px;box-shadow:0 0 0 2px var(--card)}
+.tnav{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.tnav button{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 0 0 1px var(--line);transition:background .2s}
+.tnav button:hover{background:var(--soft)}
+.tnav svg{width:20px;height:20px}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.how div{position:relative;padding:28px 24px 24px;border-radius:var(--r);background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.how div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:14px;margin-bottom:16px;background:linear-gradient(135deg,var(--violet2),var(--teal));color:#fff;font:800 19px var(--display)}
+.how h3{margin-bottom:8px}.how p{color:var(--muted);font-size:15px}
+.how code{font:600 13.5px ui-monospace,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:6px}
+
+/* pricing */
+.pricing{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);border-radius:30px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line),0 40px 90px rgba(23,20,44,.16);max-width:1040px;margin:0 auto}
+.pl{padding:clamp(28px,4vw,46px)}
+.pl h3{font-size:28px;margin-bottom:6px}
+.pl>p{color:var(--muted)}
+.inc{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+.inc li{display:flex;gap:10px;font-weight:500;font-size:15px}
+.inc svg{width:21px;height:21px;color:var(--teal);flex:none;margin-top:1px}
+.pr{position:relative;background:var(--night2);color:#fff;padding:clamp(30px,4vw,46px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;isolation:isolate}
+.pr::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 20% 10%,#3a2f9a,transparent 70%),radial-gradient(60% 50% at 90% 100%,#0f6a63,transparent 70%)}
+.ribbon{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--gold);color:#3b2a00;font-weight:800;font-size:13.5px;box-shadow:0 8px 24px rgba(255,201,77,.35)}
+.ribbon i{width:8px;height:8px;border-radius:50%;background:#3b2a00;animation:blink 1.3s infinite}
+@keyframes blink{50%{opacity:.25}}
+.was{margin-top:22px;color:#a9a4d3;font-weight:600}
+.was s{font:700 26px var(--display);color:#c9c5e8;text-decoration-thickness:3px;text-decoration-color:var(--coral)}
+.now{font:800 clamp(72px,9vw,104px)/1 var(--display);letter-spacing:-.04em;margin:6px 0 4px;background:linear-gradient(120deg,#fff 30%,#ffe2a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.now small{font-size:.4em;vertical-align:.95em;margin-right:4px}
+.save{display:inline-block;margin-bottom:6px;padding:4px 12px;border-radius:999px;background:rgba(18,181,166,.18);color:#6ff0df;font-weight:700;font-size:14px}
+.once{color:#c3bfe2;margin:8px 0 22px}
+.pr .btn{width:100%;max-width:300px}
+.until{margin-top:14px;font-size:13px;color:#9a95c4}
+.req{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1040px;margin:22px auto 0}
+.req div{padding:16px 18px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:14.5px}
+.req b{display:block;font-family:var(--display);margin-bottom:2px}
+.req span{color:var(--muted)}
+
+/* faq */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+details{border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line);padding:0 22px;transition:box-shadow .3s}
+details[open]{box-shadow:0 0 0 2px var(--violet)}
+summary{cursor:pointer;list-style:none;padding:19px 0;font:700 17.5px var(--display);display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:26px;height:26px;flex:none;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b4cf0' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 19px;color:var(--muted)}
+
+.vc-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fnote.err{color:#ffb4b4}
+/* contact */
+.contact{background:var(--night);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(45% 60% at 0% 100%,#2c2478,transparent 70%),radial-gradient(40% 50% at 100% 0%,#0c5450,transparent 70%)}
+.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.contact .lead{color:#c3bfe2;margin:16px 0 26px}
+.clist{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px;color:#e3e0fb;font-weight:500}
+.clist li{display:flex;gap:10px}
+.clist svg{width:20px;height:20px;color:var(--teal);flex:none;margin-top:2px}
+.socials{display:flex;gap:10px;flex-wrap:wrap}
+form{background:#fff;color:#17142c;border-radius:26px;padding:clamp(22px,3vw,32px);box-shadow:0 40px 90px rgba(0,0,0,.45)}
+form .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form label{display:block;font-weight:600;font-size:14px;margin-bottom:14px;color:#3a3655}
+form input,form select,form textarea{display:block;width:100%;margin-top:6px;border:1.5px solid #e3e1ee;border-radius:12px;padding:12px 14px;font:16px Inter;color:#17142c;background:#fbfbfe;transition:border-color .2s,box-shadow .2s}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(91,76,240,.15)}
+form textarea{min-height:120px;resize:vertical}
+form .btn{width:100%}
+.fnote{margin-top:12px;font-size:13.5px;color:#6a6688;text-align:center}
+.fnote.ok{color:#13764a;font-weight:600}
+
+/* footer */
+footer{background:#0b0919;color:#a6a2c9;padding:44px 0 34px;font-size:14.5px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px}
+footer .brand{font-size:21px}
+footer p{margin-top:10px;max-width:300px}
+footer h4{margin:0 0 10px;color:#fff;font:700 15px var(--display)}
+footer nav a{display:block;color:#a6a2c9;text-decoration:none;padding:4px 0}
+footer nav a:hover{color:#fff}
+.legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;margin-top:6px;border-top:1px solid rgba(255,255,255,.08);font-size:13.5px}
+.legal a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#c9c5e8}
+.legal img{width:22px;height:22px;border-radius:6px}
+
+@media (max-width:1060px){
+  .hero .wrap,.cgrid{grid-template-columns:minmax(0,1fr)}
+  .scene{max-width:720px;margin:0 auto;width:100%}
+  .video-wrap{grid-template-columns:minmax(0,1fr)}
+  .chapters{display:flex;overflow-x:auto;gap:6px}
+  .chapters li+li{margin-top:0}
+  .chapters button{white-space:nowrap}
+  .pos{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+  .p-side{display:none}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile,.tile.w3{grid-column:span 1}
+  .req{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .nav .links{display:none}
+  .story{grid-template-columns:minmax(0,1fr)}
+  .stage{display:none}
+  .steps .step{min-height:0;opacity:1;padding:26px 0}
+  .step .shot-m{display:block;margin-top:20px;border-radius:14px;box-shadow:0 20px 50px rgba(23,20,44,.2),0 0 0 1px var(--line)}
+  .pricing{grid-template-columns:minmax(0,1fr)}
+  .how{grid-template-columns:minmax(0,1fr)}
+  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .pos{grid-template-columns:minmax(0,1fr);border-radius:20px;padding:10px}
+  .lines{max-height:240px}
+  .overlay{position:fixed;border-radius:0;z-index:70}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inc{grid-template-columns:minmax(0,1fr)}
+  .bento{grid-template-columns:minmax(0,1fr)}
+  form .two{grid-template-columns:minmax(0,1fr)}
+  .hero{padding:120px 0 80px}
+  .float{display:none}
+  .f-sale{display:flex;left:0;bottom:-4%}
+  .tilt{transform:none!important}
+  .nav .btn span{display:none}
+}
+@media (max-width:480px){.req{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.btn{width:100%}.nav .btn{width:auto;margin-left:auto}.ctas{flex-direction:column}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.prod{padding:5px;border-radius:12px}.prod b{font-size:11.5px}.prod em{font-size:13px}.prod .q{top:7px;right:7px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="VentaCo home"><img src="assets/ventaco-logo.svg" alt=""><span class="wm">Venta<b>Co</b></span></a>
+  <nav class="links" aria-label="Sections"><a href="#video">Video</a><a href="#features">Features</a><a href="#demo">Live demo</a><a href="#themes">Themes</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="btn pri" href="#pricing">Get VentaCo<span> · ₱499</span></a>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="orb" style="width:420px;height:420px;background:#5b4cf0;left:-120px;top:-60px"></div>
+  <div class="orb" style="width:360px;height:360px;background:#12b5a6;right:-80px;bottom:-120px;animation-duration:24s"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><i>₱</i>Point of sale that runs on your own computer</span>
+      <h1>Every sale, <span class="u">sorted.</span></h1>
+      <p class="lead">VentaCo turns your laptop or desktop into a complete checkout counter. Scan barcodes, ring up sales, track stock, manage staff and see your profits, all without internet and without monthly fees.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#video"><svg><use href="#i-play"/></svg>Watch the 1-minute demo</a>
+        <a class="btn ghost" href="#demo">Try it live<svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="price-chip"><span>Launch sale</span><s>₱999</s><b>₱499</b><span>one-time</span></div>
+      <div class="ticks"><span><svg><use href="#i-check"/></svg>Works offline</span><span><svg><use href="#i-check"/></svg>Your data stays on your PC</span><span><svg><use href="#i-check"/></svg>Set up in minutes</span></div>
+    </div>
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="tilt" id="tilt">
+        <div class="device"><img src="assets/dashboard.webp" alt="" width="1600" height="1000"></div>
+        <div class="float f-scan"><div class="bars"></div><small><span>2011 0000 0014</span><span>Beep</span></small></div>
+        <div class="float f-sale"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div><small>Sale complete · Change</small><b>₱18.00</b></div></div>
+        <div class="float f-receipt"><div style="text-align:center;font-weight:700">SANTOS MINI MART</div><hr><div class="r"><span>Whole Milk 1L</span><span>85.00</span></div><div class="r"><span>Instant Coffee</span><span>149.00</span></div><div class="r"><span>Potato Chips x2</span><span>130.00</span></div><hr><div class="r" style="font-weight:700"><span>TOTAL</span><span>₱382.00</span></div><div class="r"><span>Cash</span><span>400.00</span></div><div class="r"><span>Change</span><span>18.00</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="At a glance">
+  <div class="wrap facts">
+    <div class="fact"><b>100%</b><span>works offline</span></div>
+    <div class="fact"><b>₱0</b><span>monthly fees</span></div>
+    <div class="fact"><b data-count="28">28</b><span>business types</span></div>
+    <div class="fact"><b data-count="31">31</b><span>color themes</span></div>
+  </div>
+  <div class="marq" id="marq"></div>
+</section>
+
+<section class="band" id="video"><div class="wrap">
+  <div class="sh reveal"><span class="pill"><i>▶</i>Quick video demo</span><h2>See a full day at the counter in 60 seconds</h2><p class="lead">Sign in with a PIN, scan and sell, give change, then check the numbers, the stock and the themes. Recorded straight from VentaCo.</p></div>
+  <div class="video-wrap reveal">
+    <div class="player">
+      <video id="vid" src="assets/ventaco-demo.mp4" poster="assets/video-poster.jpg" preload="metadata" playsinline controls></video>
+      <button class="play" id="playBtn" aria-label="Play the demo video"><span class="disc"><svg><use href="#i-play"/></svg></span><span>VentaCo in 60 seconds</span></button>
+    </div>
+    <ol class="chapters" id="chapters"></ol>
+  </div>
+</div></section>
+
+<section class="band" id="features" style="padding-top:20px"><div class="wrap">
+  <div class="sh reveal"><span class="pill"><i>★</i>Features</span><h2>Everything the counter needs, nothing it doesn't</h2><p class="lead">Built for sari-sari stores, groceries, cafés, pharmacies, hardware shops and every small business in between.</p></div>
+  <div class="story">
+    <div class="steps" id="steps"></div>
+    <div class="stage"><div class="frame"><div class="scr" id="scr"></div><div class="dots" id="dots"></div></div></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh reveal"><h2>The details that keep a store running</h2><p class="lead">Small things you notice on day one, and keep appreciating on day 300.</p></div>
+  <div class="bento" id="bento"></div>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <div class="sh reveal"><span class="pill"><i>⌁</i>Live demo</span><h2>Ring up a sale right here</h2><p class="lead">Tap products or click a sample barcode to scan it, then charge and give change. Switch themes to see VentaCo restyle itself.</p></div>
+  <div class="dbar reveal"><div class="tchips" id="tchips" role="group" aria-label="Demo theme"></div><button class="sound" id="snd" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Sound on</span></button></div>
+  <div class="pos reveal" id="pos">
+    <aside class="p-side" aria-hidden="true"><img src="assets/ventaco-logo.svg" alt=""><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span></aside>
+    <div class="p-main">
+      <div class="scanrow"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg><input id="scan" placeholder="Scan a barcode or search products" autocomplete="off" aria-label="Scan a barcode or search products"></label></div>
+      <div class="codes" id="codes" aria-label="Sample barcodes to scan"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <section class="ticket" aria-label="Current sale">
+      <div class="t-head"><div><b>Current sale</b><span class="n" id="cnt">0</span></div><button id="clr">Clear</button></div>
+      <div class="lines" id="lines"></div>
+      <div class="t-foot"><div class="tr"><span>Subtotal</span><span id="sub">₱0.00</span></div><div class="tr g"><span>Total</span><b id="tot">₱0.00</b></div><button class="charge" id="charge" disabled>Charge <span id="chg2"></span></button></div>
+    </section>
+  </div>
+  <p class="note">Demo runs entirely in your browser. Prices are sample prices.</p>
+</div></section>
+
+<section class="band" id="themes"><div class="wrap">
+  <div class="sh reveal"><span class="pill"><i>◐</i>31 themes</span><h2>Make the counter unmistakably yours</h2><p class="lead">Every theme is a full palette for the sidebar, buttons, charts and background art. Add your logo and pick a desktop icon to match.</p></div>
+</div>
+  <div class="tscroll reveal" id="tscroll" tabindex="0" aria-label="Theme gallery"></div>
+  <div class="tnav"><button id="tprev" aria-label="Previous theme"><svg><use href="#i-left"/></svg></button><button id="tnext" aria-label="Next theme"><svg><use href="#i-right"/></svg></button></div>
+</section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh reveal"><h2>Up and running before your first customer</h2></div>
+  <div class="how reveal">
+    <div><h3>Unzip the VentaCo folder</h3><p>Put it somewhere safe, like Documents. Everything VentaCo needs lives inside, including your database.</p></div>
+    <div><h3>Double-click <code>Start VentaCo</code></h3><p>On first run it installs its one free requirement automatically, then opens full screen. After that, open it from your desktop icon.</p></div>
+    <div><h3>Answer six quick questions</h3><p>Business type, store name, theme, scanner test and your Admin account. Add staff with 4-digit PINs and start selling.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="pricing" style="padding-top:20px"><div class="wrap">
+  <div class="sh reveal"><span class="pill"><i>₱</i>Pricing</span><h2>Pay once. Own your counter.</h2><p class="lead">No subscriptions, no per-cashier fees, no transaction cuts. One price for the whole system.</p></div>
+  <div class="pricing reveal">
+    <div class="pl"><h3>VentaCo POS</h3><p>The complete point of sale for one store.</p>
+      <ul class="inc" id="inc"></ul></div>
+    <div class="pr"><span class="ribbon"><i></i>Launch sale</span>
+      <div class="was">Regular price <s>₱999</s></div>
+      <div class="now"><small>₱</small>499</div>
+      <span class="save">You save ₱500</span>
+      <div class="once">One-time payment · no monthly fees</div>
+      <a class="btn pri" href="#contact">Get VentaCo now<svg><use href="#i-arrow"/></svg></a>
+      <div class="until">Sale price available until further notice.</div>
+    </div>
+  </div>
+  <div class="req reveal">
+    <div><b>Computer</b><span>Windows 10 or 11 laptop or desktop. Mac works with Chrome.</span></div>
+    <div><b>Scanner (optional)</b><span>Any USB or Bluetooth barcode scanner, or your webcam.</span></div>
+    <div><b>Printer (optional)</b><span>58 mm or 80 mm receipt printer, or any regular printer.</span></div>
+    <div><b>Internet</b><span>Only once, during the first install. Selling works offline.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:20px"><div class="wrap">
+  <div class="sh reveal"><span class="pill"><i>?</i>FAQ</span><h2>Questions, answered</h2></div>
+  <div class="faq reveal" id="faqList"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap cgrid">
+  <div class="reveal">
+    <span class="pill" style="background:rgba(255,255,255,.08);color:#d9d4ff"><i>✉</i>Contact</span>
+    <h2 style="margin-top:16px">Ready to sort every sale?</h2>
+    <p class="lead">Get VentaCo for ₱499 (regular ₱999). Send us a message to buy, ask for a walkthrough, or get help choosing a scanner and printer.</p>
+    <ul class="clist">
+      <li><svg><use href="#i-check"/></svg>We reply with payment details and send your copy</li>
+      <li><svg><use href="#i-check"/></svg>Guidance for setting up your scanner and printer</li>
+      <li><svg><use href="#i-check"/></svg>Honest answers about whether VentaCo fits your business</li>
+    </ul>
+    <div class="socials"><a class="btn ghost" href="https://m.me/usefulindeed" target="_blank" rel="noopener">Message us on Messenger</a><a class="btn ghost" href="https://www.facebook.com/usefulindeed" target="_blank" rel="noopener">Facebook page</a></div>
+  </div>
+  <form id="cform" class="reveal" novalidate>
+    <input type="checkbox" name="botcheck" class="vc-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="two"><label>Your name<input name="name" autocomplete="name" required></label><label>Business name<input name="biz" autocomplete="organization"></label></div>
+    <div class="two"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Mobile number<input name="phone" type="tel" autocomplete="tel"></label></div>
+    <div class="two"><label>Type of business<select name="type" id="btype"></select></label><label>I'm interested in<select name="topic"><option>Buying VentaCo (₱499)</option><option>A live walkthrough</option><option>Scanner and printer advice</option><option>Something else</option></select></label></div>
+    <label>Message<textarea name="msg" placeholder="Tell us about your store"></textarea></label>
+    <button class="btn pri" type="submit">Send message<svg><use href="#i-arrow"/></svg></button>
+    <p class="fnote" id="fnote">We reply by email, usually within a day.</p>
+  </form>
+</div></section>
+
+
+<canvas id="fx"></canvas>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const peso = n => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = (p, sw = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I = {
+  cart: '<path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>',
+  store: '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12v9h14v-9M10 21v-5h4v5"/>',
+  pill: '<path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7z"/><path d="m8.5 8.5 7 7"/>',
+  coffee: '<path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+  bread: '<path d="M4.5 11A3.8 3.8 0 0 1 6 4h12a3.8 3.8 0 0 1 1.5 7v8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  cup: '<path d="M6 8h12l-1.5 13h-9z"/><path d="M5 8h14M12 8l2-6h3"/>',
+  apple: '<path d="M12 7.5c-1.6-1.3-5.2-1.6-6.6 1.6S5 16.3 7.6 19.3c1.3 1.5 2.8 1.7 4.4.9 1.6.8 3.1.6 4.4-.9 2.6-3 3.6-7 2.2-10.2S13.6 6.2 12 7.5z"/><path d="M12 7.5c0-2.2 1-3.6 3-4.5"/>',
+  fish: '<path d="M3 12s4-6 10.5-6C17.5 6 20 9 22 12c-2 3-4.5 6-8.5 6C7 18 3 12 3 12z"/><path d="M6.5 9 2 6v12l4.5-3"/>',
+  droplet: '<path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/>',
+  utensils: '<path d="M3 2v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V2M6 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/>',
+  shirt: '<path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  paw: '<circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 11c-3 0-6 4.5-6 7a2.5 2.5 0 0 0 3.5 2.3c1.6-.6 3.4-.6 5 0A2.5 2.5 0 0 0 18 18c0-2.5-3-7-6-7z"/>',
+  scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+  phone: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  milk: '<path d="M8 2h8M9 2v3L7 9v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9l-2-4V2"/><path d="M7 13h10"/>',
+  egg: '<path d="M12 3c-3.5 0-6.5 6-6.5 10a6.5 6.5 0 0 0 13 0C18.5 9 15.5 3 12 3z"/>',
+  bowl: '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M7.5 11c0-2.2 2-4 4.5-4s4.5 1.8 4.5 4"/>',
+  bottle: '<path d="M10 2h4M10.5 2v4L8 9.5V21a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9.5L13.5 6V2"/><path d="M8 13h8"/>',
+  bag: '<path d="M5.5 7.5h13l1 12.5h-15z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>',
+  can: '<path d="M6 5c0-1.1 2.7-2 6-2s6 .9 6 2v14c0 1.1-2.7 2-6 2s-6-.9-6-2z"/><path d="M6 5c0 1.1 2.7 2 6 2s6-.9 6-2M6 10h12M6 15h12"/>',
+  candy: '<circle cx="12" cy="12" r="4"/><path d="M9 9 4.5 4.5 3.5 8l2 1.5M15 15l4.5 4.5 1-3.5-2-1.5"/>',
+  meat: '<path d="M15.5 4.5a5 5 0 0 1 0 7l-3 3-4-4 3-3a5 5 0 0 1 4-3z"/><path d="M8.5 10.5 5 14a2 2 0 1 0 2 3 2 2 0 1 0 3 2l3.5-3.5"/>',
+  scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/>',
+  wallet: '<path d="M20 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2"/><path d="M22 11h-5a2 2 0 0 0 0 4h5z"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  users: '<path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 20v-1.5a4 4 0 0 0-3-3.85M15.5 4.1a3.5 3.5 0 0 1 0 6.8"/>',
+  palette: '<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/>',
+  tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',
+  power: '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  receipt: '<path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  camera: '<path d="M14.5 4h-5L7.5 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.5z"/><circle cx="12" cy="13" r="3.5"/>',
+  activity: '<path d="M3 12h4l3 8 4-16 3 8h4"/>',
+  sound: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+  wifi: '<path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 4.2-2.7M10.7 5.1A15 15 0 0 1 22 8.8M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.3-1.6M12 20h.01"/>',
+};
+
+/* marquee of business types */
+const BIZ = [['Sari-sari store', 'store'], ['Grocery', 'cart'], ['Pharmacy', 'pill'], ['Café', 'coffee'], ['Bakery', 'bread'], ['Hardware', 'wrench'], ['Milk tea', 'cup'], ['Fruits & vegetables', 'apple'], ['Meat & seafood', 'fish'], ['Water refilling', 'droplet'], ['Carinderia', 'utensils'], ['Boutique', 'shirt'], ['School supplies', 'book'], ['Pet shop', 'paw'], ['Salon', 'scissors'], ['Gadgets', 'phone']];
+$('#marq').innerHTML = [...BIZ, ...BIZ].map(([n, i]) => `<span>${svg(I[i])}${n}</span>`).join('');
+
+/* count-up facts */
+const countIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; countIO.unobserve(e.target);
+  const to = +e.target.dataset.count, t0 = performance.now();
+  if (reduce) return;
+  const step = t => { const k = Math.min(1, (t - t0) / 1100); e.target.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => countIO.observe(el));
+
+/* nav + hero parallax */
+const nav = $('#nav');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 30);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const scene = $('#scene'), tilt = $('#tilt');
+if (!reduce) scene.parentElement.parentElement.addEventListener('pointermove', e => {
+  if (innerWidth < 720) return;
+  const r = scene.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  tilt.style.transform = `rotateY(${-14 + x * 10}deg) rotateX(${7 - y * 8}deg)`;
+});
+
+/* video */
+const vid = $('#vid'), playBtn = $('#playBtn');
+const CH = [['0:02', 2, 'Sign in with a PIN'], ['0:11', 11, 'Scan and sell'], ['0:20', 20, 'Take payment'], ['0:29', 29, 'Owner dashboard'], ['0:40', 40, 'Inventory'], ['0:44', 44, 'Themes'], ['0:56', 56, 'Turn off safely']];
+$('#chapters').innerHTML = CH.map(([t, s, l], i) => `<li><button data-s="${s}" data-i="${i}"><time>${t}</time>${l}</button></li>`).join('');
+const startVideo = () => { playBtn.classList.add('hide'); vid.play().catch(() => {}); };
+playBtn.addEventListener('click', startVideo);
+vid.addEventListener('play', () => playBtn.classList.add('hide'));
+$('#chapters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; vid.currentTime = +b.dataset.s; startVideo(); });
+vid.addEventListener('timeupdate', () => {
+  let a = 0; CH.forEach((c, i) => { if (vid.currentTime >= c[1] - .3) a = i; });
+  $$('#chapters button').forEach(b => b.classList.toggle('on', +b.dataset.i === a && vid.currentTime > 0));
+});
+
+/* sticky feature story */
+const STEPS = [
+  ['scan', 'checkout', 'Checkout that keeps the line moving', 'Scan with a USB or Bluetooth scanner, your webcam, or just tap a product. Hold a sale for one customer while you serve the next.', ['Barcode, camera or tap-to-add', 'Type 3* before a code to add three', 'Hold and resume sales, add discounts']],
+  ['wallet', 'pay', 'Payment and change, worked out for you', 'Cash, card or e-wallet. Tap the bill the customer hands you and VentaCo shows the change in big, clear numbers.', ['Quick cash buttons and on-screen keypad', 'Prints on 58 mm or 80 mm receipt paper', 'A cash-register chime on every sale']],
+  ['chart', 'dashboard', 'Know exactly how the store is doing', 'Revenue, profit, best sellers, busiest hours and payment methods for today, this week or the last 90 days.', ['Compare with the previous period', 'See which cashier sold what', 'Low-stock list with one-tap restock']],
+  ['box', 'inventory', 'Stock you can trust', 'Every sale, delivery and count updates stock automatically, with a full history for each product.', ['Photos, icons or initials for each item', 'Low-stock alerts and stock history', 'CSV import and export, barcode labels']],
+  ['users', 'roles', 'Staff accounts with the right access', 'Cashiers tap their name and type a 4-digit PIN. Only Admins add staff, change roles or reset PINs.', ['Owner, manager, cashier or your own roles', 'Switch each permission on or off', 'Every void and price change is logged']],
+  ['palette', 'themes_gallery', 'A look that matches your brand', 'Pick from 31 complete color themes and 5 background styles, upload your logo, and choose a desktop icon.', ['Light and dark themes', 'Sound packs and celebrations', 'Locked fullscreen, like a real terminal']],
+];
+$('#steps').innerHTML = STEPS.map(([ic, img, h, p, li], i) => `<article class="step" data-i="${i}"><div class="num">${svg(I[ic])}</div><h3>${h}</h3><p>${p}</p>
+  <ul>${li.map(x => `<li><svg><use href="#i-check"/></svg>${x}</li>`).join('')}</ul><img class="shot-m" src="assets/${img}.webp" alt="${esc(h)}" loading="lazy" width="1600" height="1000"></article>`).join('');
+$('#scr').innerHTML = STEPS.map(([, img, h], i) => `<img src="assets/${img}.webp" alt="${esc(h)}" class="${i ? '' : 'on'}" loading="${i ? 'lazy' : 'eager'}">`).join('');
+$('#dots').innerHTML = STEPS.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+const stepIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const i = +e.target.dataset.i;
+  $$('.step').forEach(s => s.classList.toggle('on', s === e.target));
+  $$('#scr img').forEach((im, k) => im.classList.toggle('on', k === i));
+  $$('#dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+}), { rootMargin: '-45% 0px -45% 0px' });
+$$('.step').forEach(s => stepIO.observe(s));
+$$('.step')[0].classList.add('on');
+
+/* bento */
+const BENTO = [
+  ['tag', '#5b4cf0', 'Barcode labels', 'No barcode on loose items? Generate one and print sticker labels in three sizes.', 'w3', `<div class="lbls"><div class="lbl">Bananas (per kg)<div class="bc"></div><b>₱80.00</b></div><div class="lbl">Pandesal (10 pcs)<div class="bc"></div><b>₱35.00</b></div><div class="lbl">Rice 5kg<div class="bc"></div><b>₱285.00</b></div></div>`],
+  ['db', '#12b5a6', 'Automatic backups', 'Backed up on start, every 3 hours and on close, with a second copy outside the app folder.', 'w3', `<div class="bk"><div><i></i>ventaco-2026-12-04_0800-auto.db</div><div><i></i>ventaco-2026-12-04_1100-auto.db</div><div><i></i>ventaco-2026-12-04_2100-closing.db</div></div>`],
+  ['wifi', '#e0662b', 'No internet needed', 'Brownout on the Wi-Fi? Keep selling. Everything runs on your own computer.', ''],
+  ['lock', '#c2255c', 'Locked fullscreen', 'Opens like a dedicated terminal. A power button backs up and shuts down safely.', ''],
+  ['users', '#0f8b8d', 'Other devices too', 'A second PC or tablet on the same Wi-Fi can open VentaCo and share one inventory.', ''],
+  ['receipt', '#6d3fc4', 'Shift summaries', 'Each cashier sees their own sales and cash to hand over, and can print an end-of-shift report.', ''],
+  ['activity', '#1d64c8', 'Activity log', 'Sign-ins, voids, price and stock changes, all with who and when.', ''],
+  ['sound', '#b7791f', 'Sounds & celebrations', 'Scanner beeps, a ka-ching on every sale and confetti, in four sound styles.', ''],
+];
+$('#bento').innerHTML = BENTO.map(([ic, c, h, p, w, art]) => `<div class="tile reveal ${w}"><div class="ic" style="background:${c}">${svg(I[ic])}</div><h3>${h}</h3><p>${p}</p>${art || ''}</div>`).join('');
+$$('.tile').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', e.clientX - r.left + 'px'); t.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+
+/* themes gallery */
+const TH = [['VentaCo Signature', 'ventaco', ['#eceafe', '#16132e', '#5b4cf0', '#12b5a6', '#ffc94d']], ['Bauhaus Cream', 'bauhaus', ['#f3ead3', '#1f2a26', '#ab2330', '#9db39b', '#f0c95e']],
+  ['Terracotta', 'terracotta', ['#c64a36', '#1d0a2b', '#3b1450', '#e09452', '#f3d9b1']], ['Plum Night', 'plum', ['#1d0a2b', '#13061d', '#d48aa3', '#7d6a8c', '#f3ead3']],
+  ['Midnight Neon', 'neon', ['#0b0f1a', '#070a12', '#4cc9f0', '#f72585', '#b5e48c']], ['Matcha Latte', 'matcha', ['#e7ecda', '#2e3a23', '#557a2e', '#c9b37e', '#8a5a44']],
+  ['Ocean Breeze', 'ocean', ['#e4eef7', '#0d2238', '#1d64c8', '#5ec2c6', '#f4a261']], ['Cherry Blossom', 'sakura', ['#fbecef', '#3d1f2b', '#c94a6e', '#f7b2bd', '#6a994e']], ['Royal Gold', 'royal', ['#12131c', '#0b0c12', '#d4a72c', '#8e7dbe', '#e8e1d0']]];
+const ts = $('#tscroll');
+ts.innerHTML = TH.map(([n, f, sw], i) => `<figure class="tcard" style="margin:0"><img src="assets/theme_${f}.webp" alt="VentaCo checkout in the ${esc(n)} theme" loading="${i < 3 ? 'eager' : 'lazy'}" width="1200" height="750"><div><span>${esc(n)}</span><span class="sw">${sw.map(c => `<i style="background:${c}"></i>`).join('')}</span></div></figure>`).join('');
+const tstep = d => { const c = ts.querySelector('.tcard'); ts.scrollBy({ left: d * (c.offsetWidth + 18), behavior: 'smooth' }); };
+$('#tprev').onclick = () => tstep(-1); $('#tnext').onclick = () => tstep(1);
+ts.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); tstep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); tstep(-1); } });
+
+/* pricing list, FAQ, contact select */
+$('#inc').innerHTML = ['Full VentaCo POS software', 'Unlimited products and sales', 'Unlimited staff accounts and roles', 'Sales dashboard and reports', 'Inventory, stock history and labels', 'Automatic backups and restore', '28 business types with starter items', '31 themes, sounds and your logo'].map(x => `<li><svg><use href="#i-check"/></svg>${x}</li>`).join('');
+const FAQ = [
+  ['Do I need internet to use VentaCo?', 'No. VentaCo runs on your own computer and keeps selling without internet. You only need a connection once, during the first install, so VentaCo can set up its free requirement automatically.'],
+  ['What computer do I need?', 'A Windows 10 or 11 laptop or desktop. VentaCo opens in Microsoft Edge or Google Chrome, both of which most Windows computers already have. It also runs on a Mac with Google Chrome.'],
+  ['Which barcode scanners work?', 'Any USB or Bluetooth scanner that works like a keyboard, which is how most scanners ship. You can also scan with a webcam, or simply tap products on the screen. Items without barcodes can get printed barcode labels.'],
+  ['Can I print receipts?', 'Yes. VentaCo prints to any printer your computer can use, with layouts for 58 mm and 80 mm thermal receipt printers. Your logo and a thank-you message can appear on every receipt.'],
+  ['Where is my data kept, and is it safe?', 'Everything is stored in a database file on your computer, never on our servers. VentaCo backs up automatically and also saves a second copy outside the app folder, which you can point to a USB drive or a cloud-synced folder.'],
+  ['Can several cashiers use it?', 'Yes. Add as many staff accounts as you need, each with a PIN and a role. Another computer or tablet on the same Wi-Fi can open VentaCo and use the same inventory.'],
+  ['Is VentaCo BIR-accredited?', 'No. VentaCo is not a BIR-accredited cash register machine or POS. If your business is required to use an accredited machine for official receipts, please check with your accountant before relying on VentaCo for that.'],
+  ['How much does it cost, and how do I get it?', 'VentaCo is ₱499, paid once, during our launch sale (regular price ₱999). There is no subscription. Send us a message through the form below or on Facebook and we will reply with payment details and send you your copy.'],
+];
+$('#faqList').innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+$('#btype').innerHTML = ['Sari-sari store', 'Grocery / supermarket', 'Convenience store', 'Pharmacy', 'Café / coffee shop', 'Bakery', 'Restaurant / carinderia', 'Milk tea / drinks', 'Hardware', 'Other'].map(x => `<option>${x}</option>`).join('');
+
+/* contact form: Web3Forms (same public key as shared/useful-indeed/contact.js) */
+const VC_KEY = '2d98fe4b-2366-4e33-9aa5-a0e1a8b95558', vcOpened = Date.now();
+$('#cform').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, note = $('#fnote'), btn = f.querySelector('button[type=submit]');
+  const say = (m, k) => { note.className = 'fnote ' + (k || ''); note.textContent = m; };
+  const name = (f.name.value || '').trim().split(' ')[0];
+  const done = () => { f.reset(); say(`Thanks, ${name}! Your message was sent. We'll reply by email, usually within a day.`, 'ok'); };
+  if (f.botcheck.checked || Date.now() - vcOpened < 4000) { done(); return; }
+  if (!f.reportValidity()) return;
+  let last = 0; try { last = +sessionStorage.getItem('vc-sent') || 0; } catch (x) {}
+  if (Date.now() - last < 60000) { say('Your last message was just sent. Please wait a minute before sending another.', 'err'); return; }
+  const d = new FormData(f), g = k => (d.get(k) || '').toString().trim();
+  const body = { access_key: VC_KEY, subject: `[ventaco] ${g('topic')} from ${g('name')}`, from_name: 'VentaCo contact form', site: 'ventaco', page: location.href,
+    name: g('name'), email: g('email'), business: g('biz'), mobile: g('phone'), business_type: g('type'), topic: g('topic'), message: g('msg') || '(no message)', botcheck: false };
+  btn.disabled = true; say('Sending...');
+  fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+    .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok, j })))
+    .then(res => { if (res.ok && res.j.success !== false) { try { sessionStorage.setItem('vc-sent', String(Date.now())); } catch (x) {} done(); } else say("Sorry, the message couldn't be sent. Please try again, or message us on Messenger.", 'err'); })
+    .catch(() => say("Sorry, the message couldn't be sent. Check your connection, or message us on Messenger.", 'err'))
+    .then(() => { btn.disabled = false; });
+});
+
+/* reveal on scroll */
+const revIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revIO.unobserve(e.target); } }), { threshold: .12 });
+$$('.reveal').forEach(el => revIO.observe(el));
+
+/* ---------------- live demo ---------------- */
+const ean = b => { let s = 0; for (let i = 0; i < 12; i++) s += +b[i] * (i % 2 ? 3 : 1); return b + (10 - s % 10) % 10; };
+const P = [['Whole Milk 1L', 85, 'milk', 0], ['Eggs (tray of 12)', 120, 'egg', 1], ['Pandesal (10 pcs)', 35, 'bread', 2], ['Rice 5kg', 285, 'bowl', 0], ['Instant Coffee 100g', 149, 'coffee', 1],
+  ['Bottled Water 500ml', 18, 'droplet', 2], ['Softdrink 1.5L', 75, 'bottle', 0], ['Potato Chips 150g', 65, 'bag', 1], ['Apples (each)', 30, 'apple', 2], ['Tomato Sauce 250g', 27, 'can', 0],
+  ['Chocolate Bar', 45, 'candy', 1], ['Hotdog 1kg', 185, 'meat', 2]].map(([n, p, ic, t], i) => ({ id: i, n, p, ic, t, code: ean('2011' + String(i + 1).padStart(8, '0')) }));
+const DT = [['VentaCo', '#eceafe', '#ffffff', '#16132e', '#5b4cf0', '#12b5a6', '#ffc94d', false], ['Terracotta', '#c64a36', '#f8f7ef', '#1d0a2b', '#3b1450', '#e09452', '#f3d9b1', false],
+  ['Plum Night', '#1d0a2b', '#2a1739', '#13061d', '#d48aa3', '#7d6a8c', '#f3ead3', true], ['Midnight Neon', '#0b0f1a', '#141a2a', '#070a12', '#4cc9f0', '#f72585', '#b5e48c', true],
+  ['Matcha', '#e7ecda', '#fffef8', '#2e3a23', '#557a2e', '#c9b37e', '#8a5a44', false], ['Bauhaus', '#f3ead3', '#fffdf6', '#1f2a26', '#ab2330', '#9db39b', '#f0c95e', false]];
+const lum = h => { const n = parseInt(h.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const mixc = (a, b, t) => { const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16); const ch = s => Math.round((x >> s & 255) + ((y >> s & 255) - (x >> s & 255)) * t); return '#' + [16, 8, 0].map(s => ch(s).toString(16).padStart(2, '0')).join(''); };
+const pos = $('#pos');
+let theme = DT[0], cart = [], soundOn = true;
+function applyTheme(t) {
+  theme = t; const [, bg, sf, side, ac, a2, a3, dark] = t, ink = dark ? '#eceeed' : '#17191b';
+  const v = { '--d-bg': bg, '--d-surface': sf, '--d-side': side, '--d-accent': ac, '--d-a2': a2, '--d-a3': a3, '--d-ink': ink, '--d-muted': mixc(ink, sf, .42), '--d-line': mixc(ink, sf, dark ? .86 : .9), '--d-accent-ink': lum(ac) > .4 ? '#121212' : '#ffffff' };
+  Object.entries(v).forEach(([k, x]) => pos.style.setProperty(k, x));
+  $$('.tchip').forEach(c => c.classList.toggle('on', c.dataset.t === t[0]));
+  renderGrid();
+}
+$('#tchips').innerHTML = DT.map(t => `<button class="tchip" data-t="${t[0]}"><i><b style="background:${t[3]}"></b><b style="background:${t[4]}"></b><b style="background:${t[5]}"></b></i>${t[0]}</button>`).join('');
+$('#tchips').addEventListener('click', e => { const b = e.target.closest('.tchip'); if (b) { applyTheme(DT.find(t => t[0] === b.dataset.t)); tone('tap'); } });
+$('#codes').innerHTML = P.slice(0, 7).map(p => `<button class="code" data-code="${p.code}" title="Scan ${esc(p.n)}"><span class="bc"></span><small>${p.code}</small></button>`).join('');
+
+function tint(p) { const c = [theme[4], theme[5], theme[6]][p.t], dark = theme[7], sf = theme[2]; return `background:${mixc(c, sf, dark ? .72 : .82)};color:${dark ? mixc(c, '#ffffff', .25) : mixc(c, '#17191b', .35)}`; }
+function renderGrid() {
+  const q = $('#scan').value.trim().toLowerCase();
+  const list = P.filter(p => !q || p.n.toLowerCase().includes(q) || p.code.includes(q));
+  $('#grid').innerHTML = list.map(p => { const l = cart.find(c => c.id === p.id); return `<button class="prod" data-id="${p.id}">${l ? `<span class="q">${l.q}</span>` : ''}<span class="m" style="${tint(p)}">${svg(I[p.ic], 1.7)}</span><b>${esc(p.n)}</b><em>${peso(p.p)}</em></button>`; }).join('') || `<div class="empty" style="grid-column:1/-1;min-height:120px">No products match.</div>`;
+}
+function renderCart(flashId) {
+  const n = cart.reduce((a, c) => a + c.q, 0), total = cart.reduce((a, c) => a + c.q * P[c.id].p, 0);
+  $('#cnt').textContent = n;
+  $('#lines').innerHTML = cart.length ? cart.map(c => { const p = P[c.id]; return `<div class="ln" ${c.id === flashId ? '' : 'style="animation:none"'}><div><b>${esc(p.n)}</b><small>${peso(p.p)} each</small></div><span class="lt">${peso(p.p * c.q)}</span>
+    <div class="qty" style="grid-column:1/-1;justify-self:start"><button data-d="-1" data-id="${c.id}" aria-label="Less">−</button><span>${c.q}</span><button data-d="1" data-id="${c.id}" aria-label="More">+</button></div></div>`; }).join('')
+    : `<div class="empty"><i>${svg(I.scan)}</i><b style="color:var(--d-ink)">Ready for the next customer</b><span>Tap a product or click a barcode above.</span></div>`;
+  $('#sub').textContent = peso(total); $('#tot').textContent = peso(total);
+  $('#charge').disabled = !cart.length; $('#chg2').textContent = cart.length ? peso(total) : '';
+  renderGrid();
+}
+function add(id, how) {
+  const l = cart.find(c => c.id === id);
+  if (l) { l.q++; cart = [l, ...cart.filter(c => c !== l)]; } else cart.unshift({ id, q: 1 });
+  tone(how === 'scan' ? 'scan' : 'add'); renderCart(id);
+}
+$('#grid').addEventListener('click', e => { const b = e.target.closest('.prod'); if (b) add(+b.dataset.id); });
+$('#codes').addEventListener('click', e => {
+  const b = e.target.closest('.code'); if (!b) return;
+  b.classList.remove('zap'); void b.offsetWidth; b.classList.add('zap');
+  const s = $('#scan'); s.value = ''; let i = 0; const code = b.dataset.code;
+  const type = () => { s.value = code.slice(0, ++i); if (i < code.length) setTimeout(type, 14); else setTimeout(() => { s.value = ''; add(P.find(p => p.code === code).id, 'scan'); }, 120); };
+  type();
+});
+$('#scan').addEventListener('input', renderGrid);
+$('#scan').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const v = e.target.value.trim(); if (!v) return;
+  const p = P.find(x => x.code === v) || (P.filter(x => x.n.toLowerCase().includes(v.toLowerCase())).length === 1 && P.find(x => x.n.toLowerCase().includes(v.toLowerCase())));
+  if (p) { e.target.value = ''; add(p.id, 'scan'); } else tone('error');
+});
+$('#lines').addEventListener('click', e => {
+  const b = e.target.closest('button[data-d]'); if (!b) return;
+  const l = cart.find(c => c.id === +b.dataset.id); l.q += +b.dataset.d;
+  if (l.q <= 0) { cart = cart.filter(c => c !== l); tone('remove'); } else tone('tap');
+  renderCart();
+});
+$('#clr').onclick = () => { if (cart.length) { cart = []; tone('remove'); renderCart(); } };
+$('#charge').onclick = () => {
+  const total = cart.reduce((a, c) => a + c.q * P[c.id].p, 0);
+  const opts = [total, ...[50, 100, 500, 1000].map(d => Math.ceil(total / d) * d).filter((v, i, a) => v > total && a.indexOf(v) === i)].slice(0, 4);
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  ov.innerHTML = `<div class="sheet" role="dialog" aria-label="Take payment"><h4>Take payment</h4><div class="due"><small>AMOUNT DUE</small><b>${peso(total)}</b></div>
+    <div class="quick">${opts.map((v, i) => `<button data-v="${v}">${i ? peso(v).replace('.00', '') : 'Exact'}</button>`).join('')}</div>
+    <div class="chg idle" id="dchg"><span>Change</span><b>—</b></div><div class="srow"><button class="no">Back</button><button class="yes" disabled>Complete sale</button></div></div>`;
+  pos.appendChild(ov);
+  let paid = 0;
+  ov.querySelectorAll('.quick button').forEach(b => b.onclick = () => {
+    paid = +b.dataset.v; ov.querySelectorAll('.quick button').forEach(x => x.classList.toggle('on', x === b));
+    const c = ov.querySelector('#dchg'); c.className = 'chg'; c.innerHTML = `<span>Change</span><b>${peso(paid - total)}</b>`; ov.querySelector('.yes').disabled = false; tone('tap');
+  });
+  ov.querySelector('.no').onclick = () => ov.remove();
+  ov.querySelector('.yes').onclick = () => {
+    const lines = cart.map(c => `<div>${esc(P[c.id].n)}</div><div class="r"><span>&nbsp; ${c.q} × ${P[c.id].p.toFixed(2)}</span><span>${(c.q * P[c.id].p).toFixed(2)}</span></div>`).join('');
+    ov.innerHTML = `<div class="sheet done" role="dialog" aria-label="Sale complete"><svg class="ok" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52l13 13 27-29"/></svg>
+      <h4 style="margin:0">Sale complete</h4><div class="give"><small>GIVE CHANGE</small><b>${peso(paid - total)}</b></div>
+      <div class="rcpt"><div style="text-align:center;font-weight:700">VENTACO DEMO STORE</div><hr>${lines}<hr><div class="r" style="font-weight:700"><span>TOTAL</span><span>${peso(total)}</span></div><div class="r"><span>Cash</span><span>${peso(paid)}</span></div><div class="r"><span>Change</span><span>${peso(paid - total)}</span></div><hr><div style="text-align:center">Thank you, come again!</div></div>
+      <div class="srow" style="justify-content:center"><button class="yes">New sale</button></div></div>`;
+    tone('sale'); confetti(pos);
+    ov.querySelector('.yes').onclick = () => { ov.remove(); cart = []; renderCart(); };
+  };
+};
+
+/* sound (Web Audio, starts only after a click) */
+let ac = null;
+function tone(kind) {
+  if (!soundOn) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const t0 = ac.currentTime + .005, out = ac.createGain(); out.gain.value = .6; out.connect(ac.destination);
+    const o = (f, at, d, type = 'sine', v = .18, slide = 0) => { const x = ac.createOscillator(), g = ac.createGain(); x.type = type; x.frequency.setValueAtTime(f, t0 + at); if (slide) x.frequency.exponentialRampToValueAtTime(f * slide, t0 + at + d); g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(v, t0 + at + .006); g.gain.exponentialRampToValueAtTime(.0001, t0 + at + d); x.connect(g).connect(out); x.start(t0 + at); x.stop(t0 + at + d + .03); };
+    if (kind === 'tap') o(1800, 0, .03, 'sine', .05);
+    if (kind === 'scan') { o(1568, 0, .09); o(2093, 0, .07, 'sine', .06); }
+    if (kind === 'add') o(660, 0, .09, 'sine', .15, 1.6);
+    if (kind === 'remove') o(700, 0, .12, 'sine', .12, .55);
+    if (kind === 'error') { o(220, 0, .16, 'square', .06); o(165, .14, .2, 'square', .06); }
+    if (kind === 'sale') { o(1047, .02, .08, 'sine', .12); [2093, 2637, 3136, 4186].forEach((f, i) => o(f, .08 + i * .012, 1 - i * .12, 'sine', .09 - i * .015)); o(1568, .08, .5, 'sine', .08); }
+  } catch (_) {}
+}
+$('#snd').onclick = () => { soundOn = !soundOn; $('#snd').setAttribute('aria-pressed', soundOn); $('#snd span').textContent = soundOn ? 'Sound on' : 'Sound off'; if (soundOn) tone('scan'); };
+
+/* confetti */
+function confetti(el) {
+  if (reduce) return;
+  const cv = $('#fx'), x = cv.getContext('2d'), dpr = devicePixelRatio || 1;
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const r = el.getBoundingClientRect(), cols = [theme[4], theme[5], theme[6], '#ffffff', '#ffc94d'];
+  const parts = Array.from({ length: 150 }, () => ({ x: r.left + r.width / 2 + (Math.random() - .5) * 120, y: r.top + r.height * .35, vx: (Math.random() - .5) * 16, vy: -Math.random() * 15 - 5, s: Math.random() * 7 + 4, c: cols[Math.random() * cols.length | 0], a: Math.random() * 6, va: (Math.random() - .5) * .35 }));
+  const t0 = performance.now();
+  (function f(t) {
+    const k = t - t0; x.clearRect(0, 0, innerWidth, innerHeight);
+    parts.forEach(p => { p.vy += .42; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.globalAlpha = Math.max(0, 1 - k / 2300); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); });
+    if (k < 2400) requestAnimationFrame(f); else x.clearRect(0, 0, innerWidth, innerHeight);
+  })(t0);
+}
+applyTheme(DT[0]); renderCart();
+}
+</script>
+<footer class="ui-foot">
+  <div class="ui-foot-in">
+    <span class="ui-foot-kick">More small, free tools</span>
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><svg viewBox="22 10 90 100" aria-hidden="true"><path class="ui-foot-u" d="M36 46v28a28 28 0 0 0 56 0V46" fill="none" stroke-width="14" stroke-linecap="round"/><g><circle class="ui-foot-d" cx="56" cy="86" r="6" fill="#8b5cf6"/><circle class="ui-foot-d" cx="72" cy="86" r="6" fill="#e9a512"/><circle class="ui-foot-d" cx="50" cy="72" r="6" fill="#ffd23f"/><circle class="ui-foot-d" cx="64" cy="72" r="6" fill="#ce1126"/><circle class="ui-foot-d" cx="78" cy="72" r="6" fill="#ff5e7e"/><circle class="ui-foot-d" cx="57" cy="58" r="6" fill="#16a34a"/><circle class="ui-foot-d" cx="71" cy="58" r="6" fill="#3ec7c0"/><circle class="ui-foot-d" cx="64" cy="42" r="6" fill="#5b8cff"/><circle class="ui-foot-d" cx="50" cy="28" r="6" fill="#2F5D8A"/><circle class="ui-foot-d" cx="80" cy="22" r="6" fill="#a594ff"/></g><circle class="ui-foot-k" cx="104" cy="104" r="6"/></svg><span class="ui-foot-w">useful, indeed.</span><span class="ui-foot-arr" aria-hidden="true">&#8599;</span></a>
+    <div class="ui-foot-side">
+      <nav class="ui-foot-nav" aria-label="Site"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+      <div class="ui-foot-act"><button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button></div>
+      <div class="ui-foot-copy">&copy; <span data-ui-year>2026</span> useful-indeed &middot; runs in your browser</div>
+    </div>
+  </div>
+</footer>
+<script src="useful-indeed/badge.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ventaco.useful-indeed.com/sitemap.xml
